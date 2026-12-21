@@ -8,8 +8,8 @@ This Dockerized Pipecat agent conducts interviews about vaccination in Lingala. 
 
 | Interview | Caller interrupts | Files |
 | --- | --- | --- |
-| **1:06** · Jessica interviews Bill | **00:39** | [Audio](examples/short/conversation.mp3) · [English transcript](examples/short/transcript.md) · [JSON](examples/short/call.json) · [Timings](examples/short/timing.csv) |
-| **2:22** · Bill interviews Jessica | **00:43** | [Audio](examples/current/conversation.mp3) · [English transcript](examples/current/transcript.md) · [JSON](examples/current/call.json) · [Timings](examples/current/timing.csv) |
+| **1:06** · Jessica interviews Bill | **00:39** | **[Original JSON](examples/short/call.json)** · [Bilingual transcript](examples/short/transcript.md) · [Audio](examples/short/conversation.mp3) · [Timings](examples/short/timing.csv) |
+| **2:22** · Bill interviews Jessica | **00:43** | **[Original JSON](examples/current/call.json)** · [Bilingual transcript](examples/current/transcript.md) · [Audio](examples/current/conversation.mp3) · [Timings](examples/current/timing.csv) |
 
 In both calls, the caller interrupts to clarify that their aunt had the fever. Listen for *tante* in the next question. The longer call also explores trust, travel and clinic hours.
 

@@ -1,6 +1,6 @@
 # What changed in the Lingala interview?
 
-[Listen to the 2:22 call](../examples/current/conversation.mp3) · [Read both interviews in English](../examples/current/transcript.md) · [Check the JSON](../examples/current/call.json) · [See the timings](../examples/current/timing.csv)
+[Listen to the 2:22 call](../examples/current/conversation.mp3) · [Bilingual transcript](../examples/current/transcript.md) · [Compare both interviews in English](../examples/current/transcript.md#interviewer-comparison) · [Check the JSON](../examples/current/call.json) · [See the timings](../examples/current/timing.csv)
 
 **The new agent replied sooner and handled a spoken correction more clearly. Its follow-ups still vary.** In the same ten-clip interview, median wait fell from 2.25 to 1.82 seconds. In separate adaptive interviews two automated reviewers each rated five more questions useful per 100. The gain disappeared on a fresh subset, and the new interviewer elicited fewer details overall. The synthetic interviews still need review by fluent speakers.
 

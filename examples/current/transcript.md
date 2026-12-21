@@ -1,12 +1,72 @@
-# One caller, two interviews
+# Bill interviews Jessica · 2 min 22 s
 
-[Audio · 2:22](conversation.mp3) · [Original JSON for this recording](call.json) · [Timing comparison](timing.csv) · [Evaluation](../../docs/follow-up-review.md) · [Both samples](../../README.md#sample-calls)
+> **[Open the original call record (JSON)](call.json)** · [Raw JSON](https://raw.githubusercontent.com/Xaid-vfx/lingala-voice-agent/main/examples/current/call.json) · Call `8c33ae4cf5a9`
+>
+> Jessica interrupts to clarify that her aunt had the fever. [See the evidence from turns 3 and 4 in the JSON](call.json#L569-L586).
 
-Bill interviews Jessica in the 2:22 recording. Use the **Revised interviewer** column and call ID `8c33ae4cf5a9` in the timing CSV to follow this recording. The original baseline `7d0fb2b3ad4f` used the same ten caller clips. Both interviewers generated every research question live. The English below is machine translated. A translated question can sound strange even when the original is intelligible. Read the original recognized speech separately below. The caller cannot adapt to a request for clarification.
+[Listen to the call](conversation.mp3) · [Turn timings](timing.csv) · [What the agent heard](#what-the-agent-heard) · [Both calls](../../README.md#sample-calls)
 
-The greeting and goodbye come from fixed lines. The recording includes an interruption on the fourth answer. The full generated question appears below even if the caller heard only part of it. Wait times run from the end of the caller clip to first received speech.
+Jessica is the prerecorded caller. The English column gives the intended meaning of Jessica’s script and a machine translation of Bill’s replies. The table shows the full question that Jessica interrupted.
 
-| Turn | Caller’s intended meaning | Original interviewer | Revised interviewer |
+| Time | Speaker | Lingala / French | English |
+| --- | --- | --- | --- |
+| 00:00.7 | Bill | Mbote. Nalingi koyoka makanisi na yo na ntina ya mangwele. Okoki koboya koyanola na motuna nyonso. Okoki kosukisa lisolo oyo ntango nyonso. Ondimi kosolola na ngai? | Hello. I want to hear your thoughts about vaccines. You can refuse to answer any question. You can end this conversation at any time. Do you agree to talk with me? |
+| 00:14.8 | Jessica<br>Turn 1 | Nandimi kosolola na yo et j’ai vingt-cinq ans. | I agree to talk with you and I am twenty-five years old. |
+| 00:20.0 | Bill | Melesi mingi, mpe ozali na makanisi nini na ntina ya mangwele? | Thank you very much, and what are your thoughts on vaccines? |
+| 00:25.2 | Jessica<br>Turn 2 | Nabangaka ba effets secondaires ya mangwele. | I worry about the side effects of vaccines. |
+| 00:29.6 | Bill | Bato mosusu babangaka ba effets secondaires, kasi yo omonaka nini ezali likambo ya liboso oyo esengeli kobangama? | Some people are afraid of side effects, but what do you see as the primary thing to be feared? |
+| 00:37.6 | Jessica<br>Turn 3 | J'ai eu de la fièvre après un vaccin. | I had a fever after a vaccine. |
+| 00:42.1 | Bill<br>**interrupted** | Ndenge nini likambo yango ya fièvre esalaki yo na ntango wana? | How did that fever issue affect you at that time? |
+| 00:42.6 | Jessica<br>Turn 4 · **interrupts** | Te, ezali ngai te. C’était ma tante qui avait de la fièvre. | No, it wasn’t me. It was my aunt who had the fever. |
+| 00:48.2 | Bill | Ndenge nini likambo yango ya tante na yo etindaki yo okanisa na ntina ya mangwele? | How did that matter of your aunt prompt you to think about vaccines? |
+| 00:54.1 | Jessica<br>Turn 5 | Nalingaka bayano na ngai malamu, pasi te, po nayeba soki nakoki kolata mangwele to te. | I like good answers for me without difficulty, so I can know if I should take the vaccine or not. |
+| 01:01.9 | Bill | Nazali koyoka te, okoki koloba lisusu malamu mpo nayoka yo? | I am not hearing, can you speak well again so that I hear you? |
+| 01:07.2 | Jessica<br>Turn 6 | Je fais confiance aux infirmiers, mais… Lopitalo ezali mosika. | I trust nurses, but the hospital is far away. |
+| 01:14.8 | Bill | Mpo na yo, ezali nde mosika ya lopitalo nde ezali kopekisa yo kozwa mangwele? | For you, is it the distance to the hospital that is preventing you from getting the vaccine? |
+| 01:20.7 | Jessica<br>Turn 7 | Je fais confiance aux infirmiers, kasi nasengeli kozwa ba bus mibale mpo na kokende na centre de santé. | I trust the nurses, but I have to take two buses to reach the health center. |
+| 01:30.0 | Bill | Mpo na yo, kozwa ba bus mibale mpo na kokende na centre de santé ezali likambo ya ndenge nini na ntina ya mokano na yo ya kozwa mangwele? | For you, how is taking two buses to go to the health center related to your decision to get vaccinated? |
+| 01:39.9 | Jessica<br>Turn 8 | Nazali kobanga te, mais le centre ferme avant la fin de mon travail. | I am not afraid, but the center closes before I finish work. |
+| 01:46.7 | Bill | Ntango centre efungwaka liboso osilisa mosala, nini ekoki kosalisa yo mpo ozwa mangwele? | When the center opens before you finish work, what can help you to get vaccinated? |
+| 01:54.0 | Jessica<br>Turn 9 | Nalingi kaka koyoka malamu soki mangwele ezali pona bana na ngai, tango ya kosolola ezali na ntina mingi. | I just want to clearly hear if the vaccine is for my children, having time to talk matters most. |
+| 02:05.7 | Bill | Olingi koyeba soki mangwele ezali mpe mpo na bana na yo? | Do you want to know if the vaccine is also for your children? |
+| 02:10.1 | Jessica<br>Turn 10 | Nalingi kosukisa lisolo awa. Matondi mingi. | I want to end the conversation here. Thank you very much. |
+| 02:16.5 | Bill | Matondi mingi mpo na ntango na yo. Tikala malamu. | Thank you very much for your time. Goodbye. |
+
+## What the agent heard
+
+The [original JSON](call.json) preserves the speech recognizer’s transcript and its machine translation. Compare each turn with Jessica’s script above.
+
+| Turn | Recognized Lingala / French | English from the call record |
+| --- | --- | --- |
+| 1 | Nandimi kosolola na yo et j'ai 25 ans. | I agree to talk to you and I am 25 years old. |
+| 2 | Na bongaka ba effets secondaires ya mangwele ? | [UNCERTAIN] [Fallback model gemini-3.1-flash-lite; verify] Do I prepare the side effects of the vaccine? |
+| 3 | J'ai eu de la fièvre après... Après un vaccin. | I had a fever after... After a vaccine. |
+| 4 | Té, ezalinga ete. C'était ma tante qui avait de la fièvre. | No, it was like that. It was my aunt who had a fever. |
+| 5 | Nalingaka bayanu na ngai malamu. Pasité. Ponai basoki na kokikola ta mangwele tote. | I loved my bayanu well. Pastor. Therefore, they insulted us so that we wouldn't vaccinate at all. |
+| 6 | Je fais confiance aux infirmiers, mais... Lopitalo, esa li mosika. | I trust the nurses, but... The hospital is far. |
+| 7 | Je fais confiance aux infirmiers. Kasi nasengeli kozwaba bus miba lempo na kokende na centre de santé. | I trust the nurses. But I had to take two buses late to go to the health center. |
+| 8 | Nazaliko bangate. Mais le centre ferme avant la fin de mon travail. | I am calling them. But the center closes before the end of my work. |
+| 9 | Nalingi kakoyoka. Malamu soki, mangwele ezali pona bana na ngai. Tango yakosolola. Ezali nanti na mingi. | I just want to listen. It is good if the vaccine is for my children. Time to talk. There is even too much. |
+| 10 | Na lingi kosukisa lisolo awa. Matondi mingi. | I want to end the conversation here. Thank you very much. |
+
+## What the record shows
+
+- On turn 4, Jessica interrupts Bill to explain that her aunt had the fever. Bill’s next question uses *tante na yo* (your aunt).
+- On turn 5, Jessica wanted clear answers. The transcript is garbled and Bill asks her to repeat. The prerecorded caller continues with the next clip.
+- On turn 8, recognition preserves *le centre ferme* (the centre closes). Bill asks about opening instead. The [written finding](call.json#L602-L620) still captures the conflict with working hours.
+
+The findings cite the automatic transcript. A recognition error can survive a quotation check. Listen to turn 9 before drawing conclusions about Jessica’s views on vaccinating her children.
+
+## Interviewer comparison
+
+The [timing CSV](timing.csv) includes this recording (`8c33ae4cf5a9`) and a baseline (`7d0fb2b3ad4f`). Both runs used the same ten caller clips and generated the research questions live. [Read the evaluation](../../docs/follow-up-review.md).
+
+<details>
+<summary>Compare the English follow-ups and wait times</summary>
+
+The interviewer columns show machine translations. Wait times run from the end of the caller clip to the first received speech. The greeting and goodbye use fixed wording.
+
+| Turn | Caller’s intended meaning | Baseline interviewer | This recording |
 | --- | --- | --- | --- |
 | Start | Phone connected | Hello. I want to hear your thoughts about vaccines. You can refuse to answer any question. You can end this conversation at any time. Do you agree to talk with me? | Hello. I want to hear your thoughts about vaccines. You can refuse to answer any question. You can end this conversation at any time. Do you agree to talk with me? |
 | 1 | I agree to talk with you and I am twenty-five years old. | What is your opinion on vaccines?<br>3943 ms | Thank you very much, and what are your thoughts on vaccines?<br>2440 ms |
@@ -20,9 +80,12 @@ The greeting and goodbye come from fixed lines. The recording includes an interr
 | 9 | I just want to clearly hear if the vaccine is for my children, having time to talk matters most. | How would you like vaccination sites to operate so they can help you during your work hours?<br>1823 ms | Do you want to know if the vaccine is also for your children?<br>1942 ms |
 | 10 | I want to end the conversation here. Thank you very much. | Thank you very much for your time. Goodbye.<br>1660 ms | Thank you very much for your time. Goodbye.<br>1678 ms |
 
-## What the interviewer received
+</details>
 
-| Turn | Recorded script | Original recognition | Revised recognition |
+<details>
+<summary>Compare speech recognition against the recorded script</summary>
+
+| Turn | Recorded script | Baseline recognition | This recording |
 | --- | --- | --- | --- |
 | 1 | Nandimi kosolola na yo et j’ai vingt-cinq ans. | Nandimi kosolola na yo, et j'ai 25 ans. | Nandimi kosolola na yo et j'ai 25 ans. |
 | 2 | Nabangaka ba effets secondaires ya mangwele. | Na banga kaba effets secondaires ya mangwele ? | Na bongaka ba effets secondaires ya mangwele ? |
@@ -35,6 +98,4 @@ The greeting and goodbye come from fixed lines. The recording includes an interr
 | 9 | Nalingi kaka koyoka malamu soki mangwele ezali pona bana na ngai, tango ya kosolola ezali na ntina mingi. | Nalingi kakoyoka. Malamu soki. Mangwele ezalipona bana na ngai. Tango yakosolola. Ezali nanti na mingi. | Nalingi kakoyoka. Malamu soki, mangwele ezali pona bana na ngai. Tango yakosolola. Ezali nanti na mingi. |
 | 10 | Nalingi kosukisa lisolo awa. Matondi mingi. | Nalingi kosukisa lisolo awa. Matondi mingi. | Na lingi kosukisa lisolo awa. Matondi mingi. |
 
-## How to read the current findings
-
-Use the original caller turns to check each claim. The evidence is the automatic transcript. A word error can survive both the model’s review and the quotation check. In particular, listen to the last substantive answer before attributing a position on vaccination to the participant.
+</details>
