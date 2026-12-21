@@ -117,7 +117,7 @@ I adapted the ideas below to a short voice interview. The numbers above come fro
 
 - [InterviewBench](https://aclanthology.org/2026.findings-emnlp.2141/) separates choosing the next question from sustaining an interview. That motivated the two test formats.
 - [SparkMe](https://arxiv.org/abs/2602.21136) explores topic coverage, unexpected themes and planning through simulated conversations. I tested three possible paths both before asking and in the background, adding the time to a usable spoken sentence as a constraint.
-- [Park and colleagues](https://arxiv.org/abs/2411.10109) used interviews to capture detailed individual accounts. [Torchbox’s account of building a voice interviewer](https://torchbox.com/news/building-an-ai-interviewer-to-scale-user-research/) describes how they guided follow-ups. These informed my tests of shared history, topic guides and notes.
+- [Park and colleagues](https://arxiv.org/abs/2411.10109) used interviews to capture detailed individual accounts. [Torchbox’s account of building a voice interviewer](https://torchbox.com/thinking/building-an-ai-interviewer-to-scale-user-research/) describes how they guided follow-ups. These informed my tests of shared history, topic guides and notes.
 - [IrokoBench](https://arxiv.org/abs/2406.03368) investigates language and translation in African-language evaluation. I tried a different task here, drafting a question in English and translating it before speaking.
 - [DeepListenBench](https://arxiv.org/abs/2612.12757) distinguishes remembering a fact from detecting contradictions and eliciting information. I scored those behaviors separately and read the refusal cases by hand using the supplied English translations.
 

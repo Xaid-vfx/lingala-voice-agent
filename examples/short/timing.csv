@@ -1,0 +1,5 @@
+call_id,turn,fixture,received_ms,server_ms,interrupt_stop_ms,endpointing_wait,transcription,turn_detection,llm_inference,sentence_aggregation,speech_synthesis,output_transport,pipeline
+a60fb1078646,1,bill_consent,3143,2938,,200,322,687,1192,379,146,12,
+a60fb1078646,2,bill_trust_fever,1844,1573,,200,327,677,84,104,164,16,
+a60fb1078646,3,bill_correction,1623,1663,831,200,322,682,129,155,170,,4
+a60fb1078646,4,bill_reflection_stop,1562,1370,,200,325,,,,,9,836

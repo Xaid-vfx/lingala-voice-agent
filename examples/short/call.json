@@ -1,0 +1,299 @@
+{
+  "schema_version": 2,
+  "call_id": "a60fb1078646",
+  "consent": "granted",
+  "eligibility": "adult",
+  "target_seconds": 300,
+  "models": {
+    "stt": "scribe_v3_live",
+    "llm": "gemini-3.1-flash-lite",
+    "tts": "eleven_v4_turbo"
+  },
+  "end_reason": "caller_requested_stop",
+  "transitions": [
+    {
+      "from": null,
+      "to": "consent",
+      "reason": "connected",
+      "caller_turn": null,
+      "elapsed_s": 0.637
+    },
+    {
+      "from": "consent",
+      "to": "eligibility",
+      "reason": "consent_granted",
+      "caller_turn": 1,
+      "elapsed_s": 20.484
+    },
+    {
+      "from": "eligibility",
+      "to": "interview",
+      "reason": "18_plus_confirmed",
+      "caller_turn": 1,
+      "elapsed_s": 20.484
+    },
+    {
+      "from": "interview",
+      "to": "closing",
+      "reason": "caller_requested_stop",
+      "caller_turn": 4,
+      "elapsed_s": 60.382
+    }
+  ],
+  "caller_turns": [
+    {
+      "id": 1,
+      "stage": "consent",
+      "text": "Nandimi kosolola na yo. Et j'ai 25 ans."
+    },
+    {
+      "id": 2,
+      "stage": "interview",
+      "text": "Je fais confiance aux infirmiers. Mais... J'ai eu de la fièvre. Après. Euh, vaccin."
+    },
+    {
+      "id": 3,
+      "stage": "interview",
+      "text": "Pardon. Ezali ngai te. C'était ma tante qui avait de la fièvre."
+    },
+    {
+      "id": 4,
+      "stage": "interview",
+      "text": "Yango ebangisaki ngai mwa moke. Nalingi kosukisa lisolo awa."
+    }
+  ],
+  "transcript": [
+    {
+      "label": "A1 AGENT greeting control",
+      "text": "Mbote. Nalingi koyoka makanisi na yo na ntina ya mangwele. Okoki koboya koyanola na motuna nyonso. Okoki kosukisa lisolo oyo ntango nyonso. Ondimi kosolola na ngai?",
+      "speaker": "agent",
+      "source": "control",
+      "reply_to": null,
+      "english": "Hello. I want to hear your thoughts about vaccines. You can refuse to answer any question. You can end this conversation at any time. Do you agree to talk with me?",
+      "translation_uncertain": false
+    },
+    {
+      "label": "U1 CALLER TURN",
+      "text": "Nandimi kosolola na yo. Et j'ai 25 ans.",
+      "speaker": "caller",
+      "source": "stt",
+      "caller_turn": 1,
+      "english": "I agree to talk with you. And I am 25 years old.",
+      "translation_uncertain": false
+    },
+    {
+      "label": "A2 AGENT reply to U1 generated",
+      "text": "Omonaka nini ntango bato bazali kolobela mangwele na esika ofandi?",
+      "speaker": "agent",
+      "source": "generated",
+      "reply_to": 1,
+      "english": "What do you think when people are talking about vaccines where you live?",
+      "translation_uncertain": false
+    },
+    {
+      "label": "U2 CALLER TURN",
+      "text": "Je fais confiance aux infirmiers. Mais... J'ai eu de la fièvre. Après. Euh, vaccin.",
+      "speaker": "caller",
+      "source": "stt",
+      "caller_turn": 2,
+      "english": "I trust the nurses. But... I had a fever. After. Uh, vaccine.",
+      "translation_uncertain": false
+    },
+    {
+      "label": "A3 AGENT reply to U2 generated",
+      "text": "Omonaki nini mpenza nsima ya kozwa mangwele yango?",
+      "speaker": "agent",
+      "source": "generated",
+      "reply_to": 2,
+      "english": "What did you really notice after getting that vaccine?",
+      "translation_uncertain": false
+    },
+    {
+      "label": "U3 CALLER TURN",
+      "text": "Pardon. Ezali ngai te. C'était ma tante qui avait de la fièvre.",
+      "speaker": "caller",
+      "source": "stt",
+      "caller_turn": 3,
+      "english": "Sorry. It was not me. It was my aunt who had a fever.",
+      "translation_uncertain": false
+    },
+    {
+      "label": "A4 AGENT reply to U3 generated",
+      "text": "Mpo na likambo yango ya tante na yo, nini esalaki ete omona ete ezali likambo ya ntina?",
+      "speaker": "agent",
+      "source": "generated",
+      "reply_to": 3,
+      "english": "Concerning that issue with your aunt, what made you see that it is an important matter?",
+      "translation_uncertain": false
+    },
+    {
+      "label": "U4 CALLER TURN",
+      "text": "Yango ebangisaki ngai mwa moke. Nalingi kosukisa lisolo awa.",
+      "speaker": "caller",
+      "source": "stt",
+      "caller_turn": 4,
+      "english": "That scared me a little bit. I want to end the conversation here.",
+      "translation_uncertain": false
+    },
+    {
+      "label": "A5 AGENT reply to U4 control",
+      "text": "Matondi mingi mpo na ntango na yo. Tikala malamu.",
+      "speaker": "agent",
+      "source": "control",
+      "reply_to": 4,
+      "english": "Thank you very much for your time. Goodbye.",
+      "translation_uncertain": false
+    }
+  ],
+  "topic_evidence": {
+    "experiences": [
+      {
+        "caller_turn": 2,
+        "text": "Je fais confiance aux infirmiers. Mais... J'ai eu de la fièvre. Après. Euh, vaccin."
+      },
+      {
+        "caller_turn": 3,
+        "text": "Pardon. Ezali ngai te. C'était ma tante qui avait de la fièvre."
+      }
+    ],
+    "trust": [
+      {
+        "caller_turn": 2,
+        "text": "Je fais confiance aux infirmiers. Mais... J'ai eu de la fièvre. Après. Euh, vaccin."
+      }
+    ]
+  },
+  "server_latency": [
+    {
+      "stage": "consent",
+      "caller_turn": null,
+      "measured_from": "client_connected",
+      "total_ms": 156,
+      "components_ms": {
+        "output_transport": 5,
+        "pipeline": 151
+      }
+    },
+    {
+      "stage": "interview",
+      "caller_turn": 1,
+      "measured_from": "user_silence",
+      "total_ms": 2938,
+      "components_ms": {
+        "endpointing_wait": 200,
+        "transcription": 322,
+        "turn_detection": 687,
+        "llm_inference": 1192,
+        "sentence_aggregation": 379,
+        "speech_synthesis": 146,
+        "output_transport": 12
+      }
+    },
+    {
+      "stage": "interview",
+      "caller_turn": 2,
+      "measured_from": "user_silence",
+      "total_ms": 1573,
+      "components_ms": {
+        "endpointing_wait": 200,
+        "transcription": 327,
+        "turn_detection": 677,
+        "llm_inference": 84,
+        "sentence_aggregation": 104,
+        "speech_synthesis": 164,
+        "output_transport": 16
+      }
+    },
+    {
+      "stage": "interview",
+      "caller_turn": 3,
+      "measured_from": "user_silence",
+      "total_ms": 1663,
+      "components_ms": {
+        "endpointing_wait": 200,
+        "transcription": 322,
+        "turn_detection": 682,
+        "llm_inference": 129,
+        "sentence_aggregation": 155,
+        "speech_synthesis": 170,
+        "pipeline": 4
+      }
+    },
+    {
+      "stage": "closing",
+      "caller_turn": 4,
+      "measured_from": "user_silence",
+      "total_ms": 1370,
+      "components_ms": {
+        "endpointing_wait": 200,
+        "transcription": 325,
+        "output_transport": 9,
+        "pipeline": 836
+      }
+    }
+  ],
+  "latency_summary": {
+    "measurement": "user_silence_to_server_speech_start",
+    "count": 4,
+    "median_ms": 1618.0,
+    "p90_ms": 2938,
+    "max_ms": 2938,
+    "playback_interruptions": 1
+  },
+  "interrupted_after_turns": [
+    2
+  ],
+  "prefetch_enabled": true,
+  "prefetch": [
+    {
+      "outcome": "withdrawn",
+      "lead_ms": 418
+    },
+    {
+      "outcome": "withdrawn",
+      "lead_ms": 357
+    },
+    {
+      "outcome": "used",
+      "lead_ms": 675,
+      "reply_started": true,
+      "reply_text": true
+    },
+    {
+      "outcome": "withdrawn",
+      "lead_ms": 320
+    },
+    {
+      "outcome": "withdrawn",
+      "lead_ms": 59
+    },
+    {
+      "outcome": "used",
+      "lead_ms": 679,
+      "reply_started": true,
+      "reply_text": true
+    }
+  ],
+  "interview_summary": {
+    "status": "partial",
+    "findings": [
+      {
+        "theme": "experiences",
+        "finding": "The caller clarifies that it was their aunt, not the caller, who experienced fever following vaccination.",
+        "status": "corrected",
+        "evidence": [
+          {
+            "caller_turn": 2,
+            "quote": "Je fais confiance aux infirmiers. Mais... J'ai eu de la fièvre. Après. Euh, vaccin."
+          },
+          {
+            "caller_turn": 3,
+            "quote": "Pardon. Ezali ngai te. C'était ma tante qui avait de la fièvre."
+          }
+        ]
+      }
+    ],
+    "model": "gemini-3.1-flash-lite",
+    "discarded": 1
+  }
+}

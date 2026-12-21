@@ -1,6 +1,6 @@
 # What changed in the Lingala interview?
 
-[Listen to the call](../examples/current/conversation.mp3) · [Read both interviews in English](../examples/current/transcript.md) · [Check the JSON](../examples/current/call.json) · [See the timings](../examples/current/timing.csv)
+[Listen to the 2:22 call](../examples/current/conversation.mp3) · [Read both interviews in English](../examples/current/transcript.md) · [Check the JSON](../examples/current/call.json) · [See the timings](../examples/current/timing.csv)
 
 **The new agent replied sooner and handled a spoken correction more clearly. Its follow-ups still vary.** In the same ten-clip interview, median wait fell from 2.25 to 1.82 seconds. In separate adaptive interviews two automated reviewers each rated five more questions useful per 100. The gain disappeared on a fresh subset, and the new interviewer elicited fewer details overall. The synthetic interviews still need review by fluent speakers.
 
@@ -122,7 +122,7 @@ Each verifier saw 12 supported claims and 12 deliberately wrong ones individuall
 | Filter repetitions by matching words | A character similarity threshold of 0.6 would flag 15 questions, only four of the first reviewer's 15 repeats. A lower 0.45 threshold flagged 63 of 100. |
 | Give a separate model the acknowledgment | Timing sometimes worked. The cue often sounded like agreement and could be followed by silence. See below. |
 
-[Earlier experiments](evaluation.md#interviewer-comparison) covered a background note writer, topic guides, additional planning, speech services and hosted Gemma. The interviewing criteria draw on [FHI 360's qualitative field guide](https://www.fhi360.org/wp-content/uploads/2024/01/Qualitative-Research-Methods-A-Data-Collectors-Field-Guide.pdf#page=56). [IrokoBench](https://arxiv.org/abs/2406.03368) motivated considering language effects separately. The numbers here come from this project.
+[Earlier experiments](evaluation.md#interviewer-comparison) covered a background note writer, topic guides, additional planning, speech services and hosted Gemma. The interviewing criteria draw on [FHI 360's qualitative field guide](https://www.behaviourchange.net/docs/qualitative-research-methods-a-data-collector-s-field-guide.pdf#page=56). [IrokoBench](https://arxiv.org/abs/2406.03368) motivated considering language effects separately. The numbers here come from this project.
 
 ## Could a second voice request cover the wait?
 

@@ -1,8 +1,8 @@
 # Interview design decisions
 
-[Back to design choices](../README.md#design-choices) · [Interviewer experiments](evaluation.md#interviewer-comparison) · [Listen to the sample](../examples/current/conversation.mp3) · [English transcript](../examples/current/transcript.md)
+[Back to design choices](../README.md#design-choices) · [Interviewer experiments](evaluation.md#interviewer-comparison) · [Both sample calls](../README.md#sample-calls) · [Longer call transcript](../examples/current/transcript.md)
 
-I wanted the caller to steer the conversation and the application to enforce the rules for participation. These decisions follow the same order as the README.
+I wanted the caller to steer the conversation and the application to enforce the rules for participation. The [README](../README.md#design-choices) groups these decisions by topic.
 
 I used synthetic interviews unless I mention human recordings. The English translations are approximate. I could check whether the software acted on a correction, but I couldn’t judge the naturalness of the Lingala without a fluent reviewer.
 
@@ -88,7 +88,7 @@ I wanted to generate each new question in Lingala with Eleven v4 Turbo’s expli
 
 I listened to Roger, Brian and Bill reading the same opening and follow-up. I picked Bill because I could easily distinguish him from Jessica, the prerecorded caller. I also ran the lines through two recognizers. They disagreed on some words, and Bill didn’t have the fewest transcription errors on the opening. That check helped me identify words to review. It couldn’t tell me whose accent sounded most natural.
 
-Jessica’s clips were synthesized separately with `eleven_v3`. Changing `TTS_VOICE_ID` changes the live interviewer and leaves the caller recordings intact.
+In the [longer call](../examples/current/transcript.md) and the bundled harness, Bill interviews Jessica. In the [short recording](../examples/short/transcript.md), Jessica interviews Bill. Both sets of caller clips used `eleven_v3`. Changing `TTS_VOICE_ID` changes the live interviewer and leaves the caller recordings intact.
 
 **Trade-off** · Reproducing the live voice requires Dialogue access. I kept `TTS_PROVIDER=elevenlabs_http` as a manual fallback. It needs a compatible model and voice, and I haven’t verified equivalent sound or latency.
 
@@ -288,7 +288,7 @@ Testing with only an API key exposed an eight-second deadline the translation se
 
 ## Require source turns for each post-call finding
 
-I chose findings with source turns because callers can correct themselves. In the [sample record](../examples/current/call.json), turn 3 describes a fever after vaccination. Turn 4 clarifies that the caller’s aunt had the fever. The finding cites both turns. The [transcript](../examples/current/transcript.md) also shows whether the next spoken question used that correction.
+I chose findings with source turns because callers can correct themselves. In the [longer call record](../examples/current/call.json), turn 3 describes a fever after vaccination. Turn 4 clarifies that the caller’s aunt had the fever. The finding cites both turns. The [transcript](../examples/current/transcript.md) also shows whether the next spoken question used that correction.
 
 For an eligible interview, the application saves the transcript and timings first. After the call, Gemini proposes findings with caller turn numbers. The application looks up those turns and copies the recognized words into each finding. If a finding cites the answer before an interrupted reply, it must also cite the following caller turn when available. That lets a reviewer check the original statement and the possible correction together.
 

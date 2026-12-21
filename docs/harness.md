@@ -2,7 +2,7 @@
 
 [Run the agent](../README.md#run-locally) · [Scenarios](#scenarios) · [Read a call record](#review-a-call) · [Optional settings](#optional-settings)
 
-The harness plays prerecorded answers into the agent over WebRTC. It records both sides and checks what the caller actually receives. You can also [listen to the sample](../examples/current/conversation.mp3) offline without generating a new call.
+The harness plays prerecorded answers into the agent over WebRTC. It records both sides and checks what the caller actually receives. You can [review both recorded calls](../README.md#sample-calls) without keys. The `sample` scenario reuses the ten caller clips from the longer call. The short recording uses a separate four-answer script.
 
 ## Run
 
@@ -12,7 +12,7 @@ From the project root, run the offline tests first. Docker needs internet access
 docker compose run --rm --build tests
 ```
 
-For a live call, [configure the two API keys](../README.md#run-locally). The agent makes billable requests. Compose starts the agent automatically and waits for the Pipecat client to load before running the harness. Both services share a network inside Docker. The harness reuses saved caller audio and receives no API keys.
+For a live call, [configure the two API keys](../README.md#live-call-setup). The agent makes billable requests. Compose starts the agent automatically and waits for the Pipecat client to load before running the harness. Both services share a network inside Docker. The harness reuses saved caller audio and receives no API keys.
 
 ```sh
 docker compose run --rm --build harness

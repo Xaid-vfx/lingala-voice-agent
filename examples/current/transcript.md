@@ -1,8 +1,8 @@
 # One caller, two interviews
 
-[Listen to the current interview](conversation.mp3) · [Current JSON](call.json) · [Timing for both calls](timing.csv) · [Evaluation](../../docs/follow-up-review.md)
+[Audio · 2:22](conversation.mp3) · [Original JSON for this recording](call.json) · [Timing comparison](timing.csv) · [Evaluation](../../docs/follow-up-review.md) · [Both samples](../../README.md#sample-calls)
 
-Original call `7d0fb2b3ad4f` and revised call `8c33ae4cf5a9` used identical caller audio. Both interviewers generated every research question live. The English below is machine translated. A translated question can sound strange even when the original is intelligible. Read the original recognized speech separately below. The caller cannot adapt to a request for clarification.
+Bill interviews Jessica in the 2:22 recording. Use the **Revised interviewer** column and call ID `8c33ae4cf5a9` in the timing CSV to follow this recording. The original baseline `7d0fb2b3ad4f` used the same ten caller clips. Both interviewers generated every research question live. The English below is machine translated. A translated question can sound strange even when the original is intelligible. Read the original recognized speech separately below. The caller cannot adapt to a request for clarification.
 
 The greeting and goodbye come from fixed lines. The recording includes an interruption on the fourth answer. The full generated question appears below even if the caller heard only part of it. Wait times run from the end of the caller clip to first received speech.
 
