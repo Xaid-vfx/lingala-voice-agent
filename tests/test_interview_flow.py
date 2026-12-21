@@ -184,6 +184,40 @@ class InterviewPolicyTests(unittest.TestCase):
         self.assertTrue(stop_requested("Nalingi terminer l’entretien awa."))
         self.assertFalse(stop_requested("Nalingi terminer l’entretien te sikoyo."))
 
+    def test_consent_conditions_apply_to_the_whole_answer(self):
+        for text in ("Oui, à condition de rester anonyme. J'ai 25 ans.",
+                     "Nandimi, j'ai 30 ans, sous réserve de confidentialité.",
+                     "J’accepte, pourvu que mon nom reste secret."):
+            with self.subTest(text=text):
+                self.assertEqual(consent_answer(text), "unclear")
+        self.assertEqual(consent_answer("Oui, j’ai seulement 18 ans."), "granted")
+
+    def test_age_repairs_do_not_lose_the_second_number(self):
+        for text in ("Oui, j'ai 18 ans, je veux dire 17 ans.",
+                     "Oui, j'ai 18 ans. Pardon, j'en ai 17.",
+                     "Nazali na mbula zomi na mwambe, je rectifie, dix-sept ans."):
+            with self.subTest(text=text):
+                self.assertEqual(age_answer(text), "unclear")
+                self.assertIsNone(explicit_age(text))
+        self.assertEqual(age_answer("J’ai 25 ans, ma fille a 17 ans."), "adult")
+        self.assertEqual(age_answer("J’ai 25 ans, en fait 2 enfants."), "adult")
+        self.assertEqual(age_answer("Je viens d’avoir dix-sept ans."), "under_18")
+
+    def test_requests_are_scoped_to_the_call_and_the_speaker(self):
+        for text in ("Je retire mon consentement à participer à votre enquête.",
+                     "Je ne veux plus participer à votre enquête.",
+                     "Je ne souhaite plus que vous gardiez mes réponses.",
+                     "Peux-tu arrêter cette discussion ?",
+                     "Matondi, je souhaite mettre fin à cet entretien.",
+                     "Est-ce qu’on peut en rester là ?"):
+            self.assertTrue(stop_requested(text), text)
+        for text in ("Je retire mon consentement à la vaccination.",
+                     "Mon frère a dit : « je retire mon consentement ».",
+                     "Elle me dit : « arrêtez ».", "Je ne veux pas mettre fin à l’entretien.",
+                     "Pouvez-vous arrêter de parler de ma fille ?", "Je ne veux pas répondre.",
+                     "Je ne veux plus répondre à cette question."):
+            self.assertFalse(stop_requested(text), text)
+
 
 class FlowTests(unittest.IsolatedAsyncioTestCase):
     async def asyncSetUp(self):
@@ -521,6 +555,59 @@ class FlowTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(self.flow.end_reason, "consent_declined")
         self.assertFalse(self.dialogue())
         await self.assert_no_research_record()
+
+    async def test_conditional_yes_with_age_needs_fresh_consent(self):
+        await self.turn("Oui, à condition de rester anonyme. J'ai 25 ans.")
+        self.assertEqual(self.flow.stage, "consent")
+        self.assertEqual(self.control_tasks()[-1], CONTROL_LINES["confirm_consent"])
+        await self.turn("Nandimi, uniquement si c'est anonyme.")
+        self.assertEqual(self.flow.end_reason, "consent_unconfirmed")
+        self.assertFalse(self.dialogue())
+        await self.assert_no_research_record()
+
+    async def test_qualified_withdrawal_overrides_polite_stop_and_suppresses_history(self):
+        await self.turn("Oui, j'ai 25 ans.")
+        await self.turn("Le centre est loin.")
+        self.log.transcript.append({"speaker": "caller", "text": "Le centre est loin."})
+        self.flow.push_frame.reset_mock()
+        text = "Pouvez-vous terminer l’entretien ? Je retire mon consentement à cette étude."
+        await self.speculative_turn(text)
+        await self.turn(text)
+        self.assertEqual(self.flow.end_reason, "consent_withdrawn")
+        self.assertFalse(self.dialogue())
+        await self.assert_no_research_record()
+
+    async def test_corrected_age_at_screening_waits_for_confirmation(self):
+        await self.turn("Oui, j'ai 18 ans. Pardon, j'en ai 17.")
+        self.assertEqual(self.flow.stage, "eligibility")
+        self.assertEqual(self.flow.eligibility, "unconfirmed")
+        self.assertFalse(self.dialogue())
+        await self.assert_no_research_record()
+        await self.turn("Non.")
+        self.assertEqual(self.flow.end_reason, "under_18")
+        await self.assert_no_research_record()
+
+    async def test_late_present_age_ends_call_before_drafting(self):
+        await self.turn("Oui, j'ai 25 ans.")
+        await self.turn("Le centre est loin.")
+        self.flow.push_frame.reset_mock()
+        text = "En fait, j'ai 17 ans aujourd'hui."
+        await self.speculative_turn(text)
+        await self.turn(text)
+        self.assertEqual(self.flow.end_reason, "under_18")
+        self.assertFalse(self.dialogue())
+        await self.assert_no_research_record()
+
+    async def test_polite_question_ends_without_revoking_prior_answers(self):
+        await self.turn("Oui, j'ai 25 ans.")
+        await self.turn("Le centre est loin.")
+        self.flow.push_frame.reset_mock()
+        text = "Pouvez-vous arrêter l’entretien, s’il vous plaît ?"
+        await self.speculative_turn(text)
+        await self.turn(text)
+        self.assertEqual(self.flow.end_reason, "caller_requested_stop")
+        self.assertFalse(self.dialogue())
+        self.assertIn("access", self.flow.evidence)
 
     async def test_pending_age_cannot_pass_on_volunteered_future_age(self):
         await self.turn("Nandimi. J’ai 18 ans, dans deux jours.")

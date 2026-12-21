@@ -85,6 +85,23 @@ class ReportTests(unittest.IsolatedAsyncioTestCase):
         ])
         self.assertEqual(review["caller_turns"], payload["caller_turns"])
 
+    async def test_correction_cannot_cite_only_the_revision_or_substitute_an_unrelated_turn(self):
+        self.flow.turns[0].update(stage="interview", text="Le trajet est long.")
+        for interruptions, ids in [([2], [3]), ([2], [3, 3]), ([2], [1, 3]), ([], [3])]:
+            with self.subTest(interruptions=interruptions, ids=ids):
+                self.log.interrupted_after = interruptions
+                self.generate.reset_mock()
+                item = {"theme": "experiences", "finding": "The aunt had a fever.",
+                        "status": "corrected", "source_turns": ids}
+                self.generate.side_effect = [
+                    SimpleNamespace(text=json.dumps({"findings": [item]})),
+                    SimpleNamespace(text='{"supported":[0]}'),
+                ]
+                record = await save_record(self.flow, self.client, self.directory)
+                self.assertEqual(record["interview_summary"]["findings"], [])
+                self.assertEqual(record["interview_summary"]["discarded"], 1)
+                self.generate.assert_awaited_once()
+
     def proposed(self):
         items = [
             {"theme": "preferences", "finding": "They decided to go.", "status": "reported",

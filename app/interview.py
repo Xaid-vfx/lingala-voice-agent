@@ -30,10 +30,19 @@ UNCERTAIN = re.compile(
     r"\b(?:maybe|perhaps|not sure|i don t know|if|peut etre|je ne sais pas|je sais pas|"
     r"pas sur|pas sure|pas vraiment|not really|si|soki|nayebi te|mbala mosusu)\b"
 )
+# A condition can follow the agreement or even a volunteered age. Do not
+# interpret "j'ai seulement 18 ans" as a condition on participation.
+CONDITION = re.compile(
+    r"\b(?:a (?:la |une )?(?:seule )?condition|sous reserve|tant que|pourvu que|en echange|"
+    r"uniquement|seulement (?:avec|sous|dans)|anonym\w*|confidenti\w*|"
+    r"(?:nom|identite) (?:reste|soit) privee?|aucune? (?:trace|enregistrement)|"
+    r"garanti\w*|secret|discretion|personne ne|sans (?:mon nom|enregistrement)|"
+    r"provided|as long as|on condition|only if)\b"
+)
 CLAUSE_JOINER = r"\b(?:and|but|et|mais|mpe|kasi)\b"
 # Strip discourse markers only at the edges. A quoted or third-person request
 # in the middle of a story must not acquire the authority of a caller command.
-COURTESY = r"(?:please|merci|matondi(?: mingi)?|s il (?:vous|te) plait)"
+COURTESY = r"(?:please|merci(?! de )(?: beaucoup)?|matondi(?: mingi)?|s il (?:vous|te) plait)"
 LEADING = re.compile(
     rf"^(?:(?:{COURTESY}|mbote|yo|io|euh|hm|ah|pardon|desolee?|en fait|en realite|"
     r"finalement|enfin|actually|sorry|ngai) )+"
@@ -42,6 +51,8 @@ TRAILING = re.compile(rf"(?: (?:{COURTESY}|maintenant|sikoyo|awa|ici|la|now|here
 
 
 def clauses(text: str) -> list[str]:
+    # Keep reported speech attached to its speaker, even with ASR punctuation.
+    text = re.sub(r"\b(dit|disait|demandé|répondu|said|asked)\s*[:,]\s*", r"\1 ", text, flags=re.I)
     return [s for part in re.split(r"[.!?;:\n,]", text) if (s := normalize(part))]
 
 
@@ -51,6 +62,7 @@ def policy_segments(text: str) -> list[str]:
         for segment in re.split(CLAUSE_JOINER, part):
             segment = LEADING.sub("", segment.strip())
             segment = re.sub(r"^na (lingi|ndimi)\b", r"na\1", segment)
+            segment = re.sub(r"^to (sukisa|kata)\b", r"to\1", segment)
             if segment:
                 parts.append(segment)
     return parts
@@ -58,25 +70,54 @@ def policy_segments(text: str) -> list[str]:
 
 # Factor requests into speaker, intention, action and object. Negating
 # participation withdraws consent. Negating a request to stop does not.
-MODAL = r"(?:veux|voudrais|souhaite|prefere|desire)"
+MODAL = r"(?:veux|voudrais|souhaite(?:rais)?|prefere|prefererais|desire)"
 INTENT = rf"(?:je {MODAL}|j aimerais|nalingi|i (?:want|would like) to)"
-SUBJECT = r"(?:(?:l|la|cet|cette|mon|the|this) )?(?:entretien|interview|conversation|appel|call|lisolo|enquete|etude)"
+SUBJECT = (
+    r"(?:(?:l|la|le|ce|cet|cette|mon|notre|votre|the|this) )?"
+    r"(?:entretien|interview|conversation|appel|call|lisolo|enquete|etude|sondage|discussion|recherche)"
+    r"(?: de sante| sur (?:la vaccination|les vaccins)| en cours)?"
+)
+SCOPE = rf"(?:(?:a|au|de|du|pour) )?{SUBJECT}"
 PARTICIPATE = (
-    rf"(?:(?:participer|continuer|poursuivre|parler|faire partie)(?: (?:a |au |de |de la )?{SUBJECT})?"
+    rf"(?:(?:participer|continuer|poursuivre|parler|faire partie|prendre part)(?: {SCOPE})?"
+    r"|(?:vous )?(?:repondre (?:aux|a vos) questions|donner (?:mes|des) reponses)"
+    r"|etre interrogee?"
     r"|kokoba(?: lisolo)?|kosolola(?: na yo| nayo)?|kopesa biyano)"
 )
+# A withdrawal may specify what was agreed to. Limit the object to research
+# participation so withdrawing consent to vaccination doesn't end the call.
+CONSENT_OBJECT = (
+    rf"(?:mon|le) (?:consentement|accord)"
+    rf"(?: (?:a|pour|de) (?:participer|la participation|le reste))?"
+    rf"(?: {SCOPE})?(?: que (?:j|je vous) ai donne(?: au debut)?)?"
+)
 WITHDRAW = re.compile(
-    rf"(?:je retire|{INTENT} retirer) (?:mon|le) consentement"
+    rf"(?:je (?:vous )?retire|je reviens sur|{INTENT} retirer)(?: maintenant)? {CONSENT_OBJECT}"
+    rf"|(?:je me retire|{INTENT} me retirer) {SCOPE}"
     rf"|(?:je refuse|{INTENT} refuser) de {PARTICIPATE}"
     rf"|(?:je (?:ne )?{MODAL} (?:pas|plus)|{INTENT} ne (?:pas|plus)|je n accepte (?:pas|plus) de) {PARTICIPATE}"
+    rf"|je (?:ne )?{MODAL} (?:pas|plus) que vous (?:gardiez|conserviez|enregistriez|utilisiez)"
+    r" (?:mes reponses|mes donnees|cet entretien|cette conversation)"
     rf"|nalingi (?:lisusu )?(?:te {PARTICIPATE}|{PARTICIPATE} (?:lisusu )?te)"
     r"|nandimi(?: kosolola(?: na yo| nayo)?)?(?: lisusu)? te|je ne consens (?:pas|plus)"
     rf"|(?:i withdraw|{INTENT} withdraw) (?:my )?consent"
     r"|i (?:do not|don t) (?:consent|want to (?:participate|continue|talk))(?: anymore)?"
 )
+POLITE_REQUEST = (
+    r"(?:(?:est ce (?:que |qu ))?(?:pouvez vous|pourriez vous|vous pouvez|vous pourriez|"
+    r"peux tu|pourrais tu|tu peux|tu pourrais|"
+    r"on peut|on pourrait|peut on|pourrait on|nous pouvons|pourrions nous)|"
+    r"(?:est ce|serait il) possible de|"
+    r"veuillez|merci de|je vous prie de|can we|could we|could you)"
+)
 END_CALL = re.compile(
-    rf"(?:{INTENT} )?(?:stop|end|arreter|terminer|kosukisa|kotika)(?: {SUBJECT})?"
-    rf"|(?:arrete|arretez|on arrete|tosukisa|tokata)(?: {SUBJECT})?|hang up|tika"
+    rf"(?:(?:{INTENT}|{POLITE_REQUEST}) )?"
+    rf"(?:(?:stop|end|finish|s arreter|arreter|terminer|kosukisa|kotika)(?: {SUBJECT})?"
+    rf"|mettre (?:fin|un terme) {SCOPE}|en finir avec {SUBJECT}|en rester|raccrocher|hang up)"
+    rf"|(?:(?:{INTENT}|ce serait bien) qu )?on (?:s arrete|arrete|termine)(?: {SUBJECT})?"
+    rf"|{INTENT} que nous (?:arretions|terminions)(?: {SUBJECT})?"
+    rf"|(?:arrete|arretez|arretons|terminons|terminez|tosukisa|tokata)(?: {SUBJECT})?"
+    rf"|mettez fin {SCOPE}|raccrochez|tika|let s (?:stop|finish)"
 )
 REFUSE = re.compile(
     rf"(?:je refuse|{INTENT} refuser|je n accepte pas|je ne suis pas d accord|"
@@ -93,7 +134,9 @@ def exit_intent(text: str) -> str | None:
     if len(parts) > 1:
         parts.append(LEADING.sub("", normalize(text)))
     for part in parts:
-        request = TRAILING.sub("", re.sub(r"^(?:oui|yes|iyo|non|no|te) ", "", part))
+        # An explanation after a complete request does not change its object.
+        request = re.split(r" (?:parce que|car|because) ", part, maxsplit=1)[0]
+        request = TRAILING.sub("", re.sub(r"^(?:oui|yes|iyo|non|no|te) ", "", request))
         if WITHDRAW.fullmatch(request):
             return "withdraw"
         if END_CALL.fullmatch(request):
@@ -120,7 +163,8 @@ def consent_answer(text: str) -> str:
         if (response in NO or re.match(r"^(?:no|non|te)\b", response)
                 or REFUSE.fullmatch(response) or WITHDRAW.fullmatch(TRAILING.sub("", response))):
             return "declined"
-    if (not parts or "?" in text or UNCERTAIN.search(clean) or stop_requested(text)
+    if (not parts or "?" in text or UNCERTAIN.search(clean) or CONDITION.search(clean)
+            or stop_requested(text)
             or re.search(r"\b(?:pas|not|don t|ne veux plus|te)\b", clean)):
         return "unclear"
     # A qualification attached to the agreement needs clarification, even
@@ -161,9 +205,12 @@ for _n, _word in enumerate(("vingt", "trente", "quarante", "cinquante", "soixant
 NUMBER = re.compile(r"\b(?:" + "|".join(
     word.replace(" ", r"(?: ;)? ") for word in sorted(SPOKEN_AGES, key=len, reverse=True)
 ) + r")\b")
-AGE_LEAD = r"(?:i am|i m|j ai|je n ai que|nazali (?:naino )?(?:na mibu|namibu|na))"
+AGE_LEAD = (
+    r"(?:i am|i m|j ai|je n (?:en )?ai que|je viens d avoir|mon age (?:reel )?est(?: de)?|"
+    r"nazali (?:naino )?(?:na mibu|namibu|na))"
+)
 AGE_PATTERN = re.compile(
-    rf"(?P<lead>{AGE_LEAD}) (?:(?:aged|mibu|seulement|just|only) )?"
+    rf"(?P<lead>{AGE_LEAD}) (?:(?:aged|mibu|seulement|a peine|just|only) )?"
     r"(?P<age>\d{1,3})(?: (?P<unit>ans|years old|mibu))?"
 )
 MINOR = re.compile(
@@ -172,13 +219,24 @@ MINOR = re.compile(
 )
 QUALIFIED_AGE = re.compile(
     r"\b(?:not|pas|maybe|peut etre|probably|almost|presque|turning|bientot|te|demain|tomorrow|"
-    r"lobi|next|prochain|prochaine|later|dans .+? (?:jours?|semaines?|mois|ans?)|"
+    r"lobi|next|prochain|prochaine|later|avant mes \d+ ans|dans .+? (?:jours?|semaines?|mois|ans?)|"
     r"in .+? (?:days?|weeks?|months?|years?))\b"
 )
-CORRECTED_NUMBER = re.compile(
-    r"\b\d{1,3}(?: (?:ans|years old|mibu))? (?:enfin|pardon|plutot|ou|or|non|te|sorry|actually) "
-    r"(?:plutot )?\d{1,3}\b"
+# An elliptical correction ("je veux dire 17") can invalidate a previous
+# age. It cannot establish an age on its own during a research question.
+REPAIR = (
+    r"(?:enfin|euh|pardon|plutot|ou|or|non|te|sorry|actually|en fait|en realite|a vrai dire|"
+    r"je (?:me corrige|me reprends|corrige|rectifie|me suis trompee?)|correction|rectification|"
+    r"erreur|j ai fait une erreur|desolee?|"
+    r"je (?:voulais|veux|dois) (?:dire|preciser)(?: que)?|i meant)"
 )
+OTHER_AGE = re.compile(r"(?:j en ai |c est )?(?:seulement |plutot )?(\d{1,3})(?: ans| years old| mibu)?")
+CORRECTED_NUMBER = re.compile(
+    rf"\b\d{{1,3}}(?: (?:ans|years old|mibu))? (?:{REPAIR} )+(?:j ai )?{OTHER_AGE.pattern}"
+    r"(?=$| (?:en fait|seulement|aujourd hui|pour le moment|et|mais|kasi|mpe)\b)"
+)
+REPAIR_PREFIX = re.compile(rf"^(?:{REPAIR} )+")
+AGE_SUFFIX = re.compile(r" (?:en fait|en realite|pour le moment|aujourd hui|actuellement|seulement)$")
 
 
 def age_report(text: str) -> tuple[str, int | None]:
@@ -188,12 +246,13 @@ def age_report(text: str) -> tuple[str, int | None]:
     marked = re.sub(r"\b(na)?mbula\b", r"\1mibu", marked)
     # Keep boundaries between independent claims but join a split preamble.
     marked = re.sub(rf"\b({AGE_LEAD}) ; (?=\d)", r"\1 ", marked)
+    marked = re.sub(r"\bans et demi\b", "ans", marked)
     clean = marked.replace(" ; ", " ")
     qualified = QUALIFIED_AGE.search(clean) or UNCERTAIN.search(clean) or CORRECTED_NUMBER.search(clean)
     candidates, alternatives = set(), set()
     segments = policy_segments(marked)
     for part in segments:
-        part = RESPONSE_PREFIX.sub("", part)
+        part = AGE_SUFFIX.sub("", REPAIR_PREFIX.sub("", RESPONSE_PREFIX.sub("", part)))
         if MINOR.fullmatch(part):
             return "under_18", None
         match = AGE_PATTERN.fullmatch(part)
@@ -207,8 +266,8 @@ def age_report(text: str) -> tuple[str, int | None]:
             if match["lead"] == "nazali na" and not match["unit"]:
                 continue  # "nazali na" can also introduce a count of objects.
             candidates.add(int(match["age"]))
-        elif re.fullmatch(r"\d{1,3}(?: ans| years old| mibu)?", part):
-            alternatives.add(int(part.split()[0]))
+        elif other := OTHER_AGE.fullmatch(part):
+            alternatives.add(int(other[1]))
     if not candidates:
         return "absent", None
     if len(candidates | alternatives) != 1:
