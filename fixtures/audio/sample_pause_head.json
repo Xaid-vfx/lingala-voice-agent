@@ -1,0 +1,10 @@
+{
+  "text": "Je fais confiance aux infirmiers, mais…",
+  "english": "I trust the nurses, but…",
+  "language": "fr",
+  "model": "eleven_v3",
+  "voice_id": "cgSgspJ2msm6clMCkdW9",
+  "provenance": "Prerecorded synthetic caller speaking Lingala and French. The model generates each interviewer response during the call.",
+  "pcm_sha256": "5a793b6b6ac594b288a463bda160bc9a1f8d4c839cea96c2da5374c00105c0b4",
+  "seconds": 2.32
+}

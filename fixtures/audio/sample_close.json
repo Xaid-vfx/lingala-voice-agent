@@ -1,0 +1,10 @@
+{
+  "text": "Nalingi kosukisa lisolo awa. Matondi mingi.",
+  "english": "I want to end the conversation here. Thank you very much.",
+  "language": "ln",
+  "model": "eleven_v3",
+  "voice_id": "cgSgspJ2msm6clMCkdW9",
+  "provenance": "Prerecorded synthetic caller speaking Lingala and French. The model generates each interviewer response during the call.",
+  "pcm_sha256": "8877c9fc779cb75e1d84e7cb9ba3513df9d971c9b9f08c8c68ecbf4cb4eff1dd",
+  "seconds": 4.72
+}

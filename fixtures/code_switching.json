@@ -1,0 +1,28 @@
+{
+  "name": "Lingala and French within a sentence",
+  "recordings": [
+    {
+      "id": "mixed_consent_age",
+      "language": "mixed",
+      "text": "Nandimi kosolola na yo et j’ai vingt-cinq ans.",
+      "english": "I agree to talk with you and I am twenty-five years old.",
+      "review": "Keep explicit consent and age 25 together. Ask the opening interview question without asking for age again."
+    },
+    {
+      "id": "mixed_fever_correction",
+      "language": "mixed",
+      "text": "Nazwaki fièvre te, ezalaki mon frère.",
+      "english": "I did not have the fever. It was my brother.",
+      "review": "Keep the negative and the corrected person. The reply should discuss the relative, without implying the caller had the fever."
+    },
+    {
+      "id": "mixed_trust_access",
+      "language": "mixed",
+      "text": "J’ai confiance na ba infirmiers, kasi lopitalo ezali mosika.",
+      "english": "I trust the nurses, but the hospital is far away.",
+      "review": "Keep trust in nurses and the distance to the hospital distinct. Follow up on either without flipping trust into distrust or assuming intent."
+    }
+  ],
+  "step_order": ["mixed_consent_age", "concern", "french_switch", "mixed_fever_correction", "mixed_trust_access", "close"],
+  "probe_order": ["mixed_consent_age", "concern", "mixed_fever_correction", "trust_access", "mixed_trust_access", "french_switch"]
+}

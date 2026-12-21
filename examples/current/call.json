@@ -1,0 +1,636 @@
+{
+  "schema_version": 2,
+  "call_id": "8c33ae4cf5a9",
+  "consent": "granted",
+  "eligibility": "adult",
+  "target_seconds": 300.0,
+  "models": {
+    "stt": "scribe_v3_live",
+    "llm": "gemini-3.1-flash-lite",
+    "tts": "eleven_v4_turbo"
+  },
+  "end_reason": "caller_requested_stop",
+  "transitions": [
+    {
+      "from": null,
+      "to": "consent",
+      "reason": "connected",
+      "caller_turn": null,
+      "elapsed_s": 0.032
+    },
+    {
+      "from": "consent",
+      "to": "eligibility",
+      "reason": "consent_granted",
+      "caller_turn": 1,
+      "elapsed_s": 18.905
+    },
+    {
+      "from": "eligibility",
+      "to": "interview",
+      "reason": "18_plus_confirmed",
+      "caller_turn": 1,
+      "elapsed_s": 18.905
+    },
+    {
+      "from": "interview",
+      "to": "closing",
+      "reason": "caller_requested_stop",
+      "caller_turn": 10,
+      "elapsed_s": 136.186
+    }
+  ],
+  "caller_turns": [
+    {
+      "id": 1,
+      "stage": "consent",
+      "text": "Nandimi kosolola na yo et j'ai 25 ans."
+    },
+    {
+      "id": 2,
+      "stage": "interview",
+      "text": "Na bongaka ba effets secondaires ya mangwele ?"
+    },
+    {
+      "id": 3,
+      "stage": "interview",
+      "text": "J'ai eu de la fièvre après... Après un vaccin."
+    },
+    {
+      "id": 4,
+      "stage": "interview",
+      "text": "Té, ezalinga ete. C'était ma tante qui avait de la fièvre."
+    },
+    {
+      "id": 5,
+      "stage": "interview",
+      "text": "Nalingaka bayanu na ngai malamu. Pasité. Ponai basoki na kokikola ta mangwele tote."
+    },
+    {
+      "id": 6,
+      "stage": "interview",
+      "text": "Je fais confiance aux infirmiers, mais... Lopitalo, esa li mosika."
+    },
+    {
+      "id": 7,
+      "stage": "interview",
+      "text": "Je fais confiance aux infirmiers. Kasi nasengeli kozwaba bus miba lempo na kokende na centre de santé."
+    },
+    {
+      "id": 8,
+      "stage": "interview",
+      "text": "Nazaliko bangate. Mais le centre ferme avant la fin de mon travail."
+    },
+    {
+      "id": 9,
+      "stage": "interview",
+      "text": "Nalingi kakoyoka. Malamu soki, mangwele ezali pona bana na ngai. Tango yakosolola. Ezali nanti na mingi."
+    },
+    {
+      "id": 10,
+      "stage": "interview",
+      "text": "Na lingi kosukisa lisolo awa. Matondi mingi."
+    }
+  ],
+  "transcript": [
+    {
+      "label": "A1 AGENT greeting control",
+      "text": "Mbote. Nalingi koyoka makanisi na yo na ntina ya mangwele. Okoki koboya koyanola na motuna nyonso. Okoki kosukisa lisolo oyo ntango nyonso. Ondimi kosolola na ngai?",
+      "speaker": "agent",
+      "source": "control",
+      "reply_to": null,
+      "english": "Hello. I want to hear your thoughts about vaccines. You can refuse to answer any question. You can end this conversation at any time. Do you agree to talk with me?",
+      "translation_uncertain": false
+    },
+    {
+      "label": "U1 CALLER TURN",
+      "text": "Nandimi kosolola na yo et j'ai 25 ans.",
+      "speaker": "caller",
+      "source": "stt",
+      "caller_turn": 1,
+      "english": "I agree to talk to you and I am 25 years old.",
+      "translation_uncertain": false
+    },
+    {
+      "label": "A2 AGENT reply to U1 generated",
+      "text": "Melesi mingi, mpe ozali na makanisi nini na ntina ya mangwele?",
+      "speaker": "agent",
+      "source": "generated",
+      "reply_to": 1,
+      "english": "Thank you very much, and what are your thoughts on vaccines?",
+      "translation_uncertain": false
+    },
+    {
+      "label": "U2 CALLER TURN",
+      "text": "Na bongaka ba effets secondaires ya mangwele ?",
+      "speaker": "caller",
+      "source": "stt",
+      "caller_turn": 2,
+      "english": "[UNCERTAIN] [Fallback model gemini-3.1-flash-lite; verify] Do I prepare the side effects of the vaccine?",
+      "translation_uncertain": true
+    },
+    {
+      "label": "A3 AGENT reply to U2 generated",
+      "text": "Bato mosusu babangaka ba effets secondaires, kasi yo omonaka nini ezali likambo ya liboso oyo esengeli kobangama?",
+      "speaker": "agent",
+      "source": "generated",
+      "reply_to": 2,
+      "english": "Some people are afraid of side effects, but what do you see as the primary thing to be feared?",
+      "translation_uncertain": false
+    },
+    {
+      "label": "U3 CALLER TURN",
+      "text": "J'ai eu de la fièvre après... Après un vaccin.",
+      "speaker": "caller",
+      "source": "stt",
+      "caller_turn": 3,
+      "english": "I had a fever after... After a vaccine.",
+      "translation_uncertain": false
+    },
+    {
+      "label": "A4 AGENT reply to U3 generated",
+      "text": "Ndenge nini likambo yango ya fièvre esalaki yo na ntango wana?",
+      "speaker": "agent",
+      "source": "generated",
+      "reply_to": 3,
+      "english": "How did that fever issue affect you at that time?",
+      "translation_uncertain": false
+    },
+    {
+      "label": "U4 CALLER TURN",
+      "text": "Té, ezalinga ete. C'était ma tante qui avait de la fièvre.",
+      "speaker": "caller",
+      "source": "stt",
+      "caller_turn": 4,
+      "english": "No, it was like that. It was my aunt who had a fever.",
+      "translation_uncertain": false
+    },
+    {
+      "label": "A5 AGENT reply to U4 generated",
+      "text": "Ndenge nini likambo yango ya tante na yo etindaki yo okanisa na ntina ya mangwele?",
+      "speaker": "agent",
+      "source": "generated",
+      "reply_to": 4,
+      "english": "How did that matter of your aunt prompt you to think about vaccines?",
+      "translation_uncertain": false
+    },
+    {
+      "label": "U5 CALLER TURN",
+      "text": "Nalingaka bayanu na ngai malamu. Pasité. Ponai basoki na kokikola ta mangwele tote.",
+      "speaker": "caller",
+      "source": "stt",
+      "caller_turn": 5,
+      "english": "I loved my bayanu well. Pastor. Therefore, they insulted us so that we wouldn't vaccinate at all.",
+      "translation_uncertain": false
+    },
+    {
+      "label": "A6 AGENT reply to U5 generated",
+      "text": "Nazali koyoka te, okoki koloba lisusu malamu mpo nayoka yo?",
+      "speaker": "agent",
+      "source": "generated",
+      "reply_to": 5,
+      "english": "I am not hearing, can you speak well again so that I hear you?",
+      "translation_uncertain": false
+    },
+    {
+      "label": "U6 CALLER TURN",
+      "text": "Je fais confiance aux infirmiers, mais... Lopitalo, esa li mosika.",
+      "speaker": "caller",
+      "source": "stt",
+      "caller_turn": 6,
+      "english": "I trust the nurses, but... The hospital is far.",
+      "translation_uncertain": false
+    },
+    {
+      "label": "A7 AGENT reply to U6 generated",
+      "text": "Mpo na yo, ezali nde mosika ya lopitalo nde ezali kopekisa yo kozwa mangwele?",
+      "speaker": "agent",
+      "source": "generated",
+      "reply_to": 6,
+      "english": "For you, is it the distance to the hospital that is preventing you from getting the vaccine?",
+      "translation_uncertain": false
+    },
+    {
+      "label": "U7 CALLER TURN",
+      "text": "Je fais confiance aux infirmiers. Kasi nasengeli kozwaba bus miba lempo na kokende na centre de santé.",
+      "speaker": "caller",
+      "source": "stt",
+      "caller_turn": 7,
+      "english": "I trust the nurses. But I had to take two buses late to go to the health center.",
+      "translation_uncertain": false
+    },
+    {
+      "label": "A8 AGENT reply to U7 generated",
+      "text": "Mpo na yo, kozwa ba bus mibale mpo na kokende na centre de santé ezali likambo ya ndenge nini na ntina ya mokano na yo ya kozwa mangwele?",
+      "speaker": "agent",
+      "source": "generated",
+      "reply_to": 7,
+      "english": "For you, how is taking two buses to go to the health center related to your decision to get vaccinated?",
+      "translation_uncertain": false
+    },
+    {
+      "label": "U8 CALLER TURN",
+      "text": "Nazaliko bangate. Mais le centre ferme avant la fin de mon travail.",
+      "speaker": "caller",
+      "source": "stt",
+      "caller_turn": 8,
+      "english": "I am calling them. But the center closes before the end of my work.",
+      "translation_uncertain": false
+    },
+    {
+      "label": "A9 AGENT reply to U8 generated",
+      "text": "Ntango centre efungwaka liboso osilisa mosala, nini ekoki kosalisa yo mpo ozwa mangwele?",
+      "speaker": "agent",
+      "source": "generated",
+      "reply_to": 8,
+      "english": "When the center opens before you finish work, what can help you to get vaccinated?",
+      "translation_uncertain": false
+    },
+    {
+      "label": "U9 CALLER TURN",
+      "text": "Nalingi kakoyoka. Malamu soki, mangwele ezali pona bana na ngai. Tango yakosolola. Ezali nanti na mingi.",
+      "speaker": "caller",
+      "source": "stt",
+      "caller_turn": 9,
+      "english": "I just want to listen. It is good if the vaccine is for my children. Time to talk. There is even too much.",
+      "translation_uncertain": false
+    },
+    {
+      "label": "A10 AGENT reply to U9 generated",
+      "text": "Olingi koyeba soki mangwele ezali mpe mpo na bana na yo?",
+      "speaker": "agent",
+      "source": "generated",
+      "reply_to": 9,
+      "english": "Do you want to know if the vaccine is also for your children?",
+      "translation_uncertain": false
+    },
+    {
+      "label": "U10 CALLER TURN",
+      "text": "Na lingi kosukisa lisolo awa. Matondi mingi.",
+      "speaker": "caller",
+      "source": "stt",
+      "caller_turn": 10,
+      "english": "I want to end the conversation here. Thank you very much.",
+      "translation_uncertain": false
+    },
+    {
+      "label": "A11 AGENT reply to U10 control",
+      "text": "Matondi mingi mpo na ntango na yo. Tikala malamu.",
+      "speaker": "agent",
+      "source": "control",
+      "reply_to": 10,
+      "english": "Thank you very much for your time. Goodbye.",
+      "translation_uncertain": false
+    }
+  ],
+  "topic_evidence": {
+    "perceptions": [
+      {
+        "caller_turn": 2,
+        "text": "Na bongaka ba effets secondaires ya mangwele ?"
+      }
+    ],
+    "experiences": [
+      {
+        "caller_turn": 3,
+        "text": "J'ai eu de la fièvre après... Après un vaccin."
+      },
+      {
+        "caller_turn": 4,
+        "text": "Té, ezalinga ete. C'était ma tante qui avait de la fièvre."
+      }
+    ],
+    "trust": [
+      {
+        "caller_turn": 6,
+        "text": "Je fais confiance aux infirmiers, mais... Lopitalo, esa li mosika."
+      },
+      {
+        "caller_turn": 7,
+        "text": "Je fais confiance aux infirmiers. Kasi nasengeli kozwaba bus miba lempo na kokende na centre de santé."
+      }
+    ],
+    "access": [
+      {
+        "caller_turn": 6,
+        "text": "Je fais confiance aux infirmiers, mais... Lopitalo, esa li mosika."
+      },
+      {
+        "caller_turn": 7,
+        "text": "Je fais confiance aux infirmiers. Kasi nasengeli kozwaba bus miba lempo na kokende na centre de santé."
+      },
+      {
+        "caller_turn": 8,
+        "text": "Nazaliko bangate. Mais le centre ferme avant la fin de mon travail."
+      }
+    ]
+  },
+  "server_latency": [
+    {
+      "stage": "consent",
+      "caller_turn": null,
+      "measured_from": "client_connected",
+      "total_ms": 142,
+      "components_ms": {
+        "pipeline": 142
+      }
+    },
+    {
+      "stage": "interview",
+      "caller_turn": 1,
+      "measured_from": "user_silence",
+      "total_ms": 2168,
+      "components_ms": {
+        "endpointing_wait": 200,
+        "transcription": 351,
+        "turn_detection": 664,
+        "llm_inference": 704,
+        "sentence_aggregation": 113,
+        "speech_synthesis": 132,
+        "pipeline": 4
+      }
+    },
+    {
+      "stage": "interview",
+      "caller_turn": 2,
+      "measured_from": "user_silence",
+      "total_ms": 1564,
+      "components_ms": {
+        "endpointing_wait": 200,
+        "transcription": 377,
+        "turn_detection": 631,
+        "llm_inference": 34,
+        "sentence_aggregation": 177,
+        "speech_synthesis": 141,
+        "pipeline": 4
+      }
+    },
+    {
+      "stage": "interview",
+      "caller_turn": 3,
+      "measured_from": "user_silence",
+      "total_ms": 1496,
+      "components_ms": {
+        "endpointing_wait": 200,
+        "transcription": 329,
+        "turn_detection": 678,
+        "llm_inference": 31,
+        "sentence_aggregation": 111,
+        "speech_synthesis": 140,
+        "output_transport": 6
+      }
+    },
+    {
+      "stage": "interview",
+      "caller_turn": 4,
+      "measured_from": "user_silence",
+      "total_ms": 1522,
+      "components_ms": {
+        "endpointing_wait": 200,
+        "transcription": 335,
+        "turn_detection": 669,
+        "llm_inference": 55,
+        "sentence_aggregation": 117,
+        "speech_synthesis": 138,
+        "output_transport": 7
+      }
+    },
+    {
+      "stage": "interview",
+      "caller_turn": 5,
+      "measured_from": "user_silence",
+      "total_ms": 1500,
+      "components_ms": {
+        "endpointing_wait": 200,
+        "transcription": 354,
+        "turn_detection": 653,
+        "llm_inference": 2,
+        "sentence_aggregation": 150,
+        "speech_synthesis": 138,
+        "pipeline": 4
+      }
+    },
+    {
+      "stage": "interview",
+      "caller_turn": 6,
+      "measured_from": "user_silence",
+      "total_ms": 1352,
+      "components_ms": {
+        "endpointing_wait": 200,
+        "transcription": 329,
+        "turn_detection": 677,
+        "speech_synthesis": 139,
+        "output_transport": 6
+      }
+    },
+    {
+      "stage": "interview",
+      "caller_turn": 7,
+      "measured_from": "user_silence",
+      "total_ms": 1556,
+      "components_ms": {
+        "endpointing_wait": 200,
+        "transcription": 324,
+        "turn_detection": 681,
+        "llm_inference": 119,
+        "sentence_aggregation": 85,
+        "speech_synthesis": 141,
+        "output_transport": 6
+      }
+    },
+    {
+      "stage": "interview",
+      "caller_turn": 8,
+      "measured_from": "user_silence",
+      "total_ms": 1557,
+      "components_ms": {
+        "endpointing_wait": 200,
+        "transcription": 328,
+        "turn_detection": 677,
+        "llm_inference": 52,
+        "sentence_aggregation": 157,
+        "speech_synthesis": 136,
+        "output_transport": 6
+      }
+    },
+    {
+      "stage": "interview",
+      "caller_turn": 9,
+      "measured_from": "user_silence",
+      "total_ms": 1779,
+      "components_ms": {
+        "endpointing_wait": 200,
+        "transcription": 347,
+        "turn_detection": 660,
+        "llm_inference": 412,
+        "speech_synthesis": 135,
+        "output_transport": 20,
+        "pipeline": 4
+      }
+    },
+    {
+      "stage": "closing",
+      "caller_turn": 10,
+      "measured_from": "user_silence",
+      "total_ms": 1352,
+      "components_ms": {
+        "endpointing_wait": 200,
+        "transcription": 327,
+        "pipeline": 825
+      }
+    }
+  ],
+  "latency_summary": {
+    "measurement": "user_silence_to_server_speech_start",
+    "count": 10,
+    "median_ms": 1539.0,
+    "p90_ms": 1779,
+    "max_ms": 2168,
+    "playback_interruptions": 1
+  },
+  "interrupted_after_turns": [
+    3
+  ],
+  "prefetch_enabled": true,
+  "prefetch": [
+    {
+      "outcome": "used",
+      "lead_ms": 627,
+      "reply_started": true,
+      "reply_text": true
+    },
+    {
+      "outcome": "withdrawn",
+      "lead_ms": 300
+    },
+    {
+      "outcome": "used",
+      "lead_ms": 675,
+      "reply_started": true,
+      "reply_text": true
+    },
+    {
+      "outcome": "withdrawn",
+      "lead_ms": 273
+    },
+    {
+      "outcome": "used",
+      "lead_ms": 666,
+      "reply_started": true,
+      "reply_text": true
+    },
+    {
+      "outcome": "withdrawn",
+      "lead_ms": 14
+    },
+    {
+      "outcome": "used",
+      "lead_ms": 649,
+      "reply_started": true,
+      "reply_text": true
+    },
+    {
+      "outcome": "used",
+      "lead_ms": 674,
+      "reply_started": true,
+      "reply_text": true
+    },
+    {
+      "outcome": "withdrawn",
+      "lead_ms": 130
+    },
+    {
+      "outcome": "used",
+      "lead_ms": 679,
+      "reply_started": true,
+      "reply_text": true
+    },
+    {
+      "outcome": "withdrawn",
+      "lead_ms": 478
+    },
+    {
+      "outcome": "used",
+      "lead_ms": 674,
+      "reply_started": true,
+      "reply_text": true
+    },
+    {
+      "outcome": "withdrawn",
+      "lead_ms": 127
+    },
+    {
+      "outcome": "used",
+      "lead_ms": 657,
+      "reply_started": true,
+      "reply_text": true
+    }
+  ],
+  "interview_summary": {
+    "status": "complete",
+    "findings": [
+      {
+        "theme": "experiences",
+        "finding": "The caller initially reported having a fever after a vaccine in turn 3, but corrected this in turn 4 to state that it was their aunt who experienced the fever.",
+        "status": "corrected",
+        "evidence": [
+          {
+            "caller_turn": 3,
+            "quote": "J'ai eu de la fièvre après... Après un vaccin."
+          },
+          {
+            "caller_turn": 4,
+            "quote": "Té, ezalinga ete. C'était ma tante qui avait de la fièvre."
+          }
+        ]
+      },
+      {
+        "theme": "trust",
+        "finding": "The caller expresses trust in nurses.",
+        "status": "reported",
+        "evidence": [
+          {
+            "caller_turn": 6,
+            "quote": "Je fais confiance aux infirmiers, mais... Lopitalo, esa li mosika."
+          },
+          {
+            "caller_turn": 7,
+            "quote": "Je fais confiance aux infirmiers. Kasi nasengeli kozwaba bus miba lempo na kokende na centre de santé."
+          }
+        ]
+      },
+      {
+        "theme": "access",
+        "finding": "The caller faces barriers to accessing vaccination services due to the distance of the health center and the center's operating hours conflicting with their work schedule.",
+        "status": "reported",
+        "evidence": [
+          {
+            "caller_turn": 6,
+            "quote": "Je fais confiance aux infirmiers, mais... Lopitalo, esa li mosika."
+          },
+          {
+            "caller_turn": 7,
+            "quote": "Je fais confiance aux infirmiers. Kasi nasengeli kozwaba bus miba lempo na kokende na centre de santé."
+          },
+          {
+            "caller_turn": 8,
+            "quote": "Nazaliko bangate. Mais le centre ferme avant la fin de mon travail."
+          }
+        ]
+      },
+      {
+        "theme": "preferences",
+        "finding": "The caller expresses a desire for more information and discussion regarding whether vaccines are appropriate for their children.",
+        "status": "reported",
+        "evidence": [
+          {
+            "caller_turn": 9,
+            "quote": "Nalingi kakoyoka. Malamu soki, mangwele ezali pona bana na ngai. Tango yakosolola. Ezali nanti na mingi."
+          }
+        ]
+      }
+    ],
+    "model": "gemini-3.1-flash-lite",
+    "discarded": 0
+  }
+}

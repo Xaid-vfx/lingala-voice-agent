@@ -1,0 +1,10 @@
+{
+  "text": "Nalingaka bayano na ngai malamu, pasi te, po nayeba soki nakoki kolata mangwele to te.",
+  "english": "I like good answers for me without difficulty, so I can know if I should take the vaccine or not.",
+  "language": "mixed",
+  "model": "eleven_v3",
+  "voice_id": "cgSgspJ2msm6clMCkdW9",
+  "provenance": "Prerecorded synthetic caller speaking Lingala and French. The model generates each interviewer response during the call.",
+  "pcm_sha256": "21459213e75ebbe151457758ecb64dc980b657062eceed6644ceee8c8373af70",
+  "seconds": 6.0
+}

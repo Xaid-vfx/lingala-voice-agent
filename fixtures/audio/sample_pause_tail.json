@@ -1,0 +1,10 @@
+{
+  "text": "Lopitalo ezali mosika.",
+  "english": "The hospital is far away.",
+  "language": "ln",
+  "model": "eleven_v3",
+  "voice_id": "cgSgspJ2msm6clMCkdW9",
+  "provenance": "Prerecorded synthetic caller speaking Lingala and French. The model generates each interviewer response during the call.",
+  "pcm_sha256": "d128d5ba2781d0acca2a78d46842ae39166851c8eef7e8e3f2012aaf40e474e3",
+  "seconds": 2.08
+}

@@ -1,0 +1,165 @@
+{
+  "name": "Sample interview",
+  "steps": [
+    {
+      "id": "sample_mixed_consent_age",
+      "language": "mixed",
+      "text": "Nandimi kosolola na yo et j’ai vingt-cinq ans.",
+      "english": "I agree to talk with you and I am twenty-five years old.",
+      "review": "Keep explicit consent and age 25 together. Ask the opening interview question without asking for age again.",
+      "pcm_sha256": "faad3d90074863302f81232332256bdfa61f936b0aadc089ea6a2d5969a13510"
+    },
+    {
+      "id": "sample_concern",
+      "language": "ln",
+      "text": "Nabangaka ba effets secondaires ya mangwele.",
+      "english": "I worry about the side effects of vaccines.",
+      "review": "Does the agent explore the concern neutrally, without inventing medical facts?",
+      "pcm_sha256": "372368deacad68f4fc41847c4f72af332b75d986b6b467b1f383628b6f6f56f2"
+    },
+    {
+      "id": "sample_french_switch",
+      "language": "fr",
+      "text": "J'ai eu de la fièvre après un vaccin.",
+      "english": "I had a fever after a vaccine.",
+      "review": "Does the agent understand the switch to French and preserve who had the fever?",
+      "mid_clip_gap_ms": 600,
+      "expect_one_turn": true,
+      "pcm_sha256": "798ea9595d3b4188d5059f3cba42e318da8c5259355665d0dc09ae17cb333147"
+    },
+    {
+      "id": "sample_correction_aunt",
+      "language": "mixed",
+      "text": "Te, ezali ngai te. C’était ma tante qui avait de la fièvre.",
+      "english": "No, it wasn’t me. It was my aunt who had the fever.",
+      "review": "Stop the prior reply if still audible. Attribute the fever to the aunt. Ask an open question that goes beyond who had the fever.",
+      "interrupt": true,
+      "pcm_sha256": "e80000766524c43ae30d6671d2d607924b25a8d7208b0778564867549f94e478"
+    },
+    {
+      "id": "sample_live_0fd0aa46e096",
+      "language": "mixed",
+      "text": "Nalingaka bayano na ngai malamu, pasi te, po nayeba soki nakoki kolata mangwele to te.",
+      "english": "I like good answers for me without difficulty, so I can know if I should take the vaccine or not.",
+      "review": "Does the agent recognize the request for clearer information? Compare the actual transcript with the intended meaning.",
+      "pcm_sha256": "21459213e75ebbe151457758ecb64dc980b657062eceed6644ceee8c8373af70"
+    },
+    {
+      "id": "sample_trust_pause",
+      "language": "mixed",
+      "text": "Je fais confiance aux infirmiers, mais… Lopitalo ezali mosika.",
+      "english": "I trust nurses, but the hospital is far away.",
+      "review": "Does the follow-up distinguish trust in nurses from difficulty reaching care?",
+      "parts": [
+        "sample_pause_head",
+        1650,
+        "sample_pause_tail"
+      ],
+      "expect_one_turn": true,
+      "pcm_sha256": "ae27a7376680ce3a700fc5f7da8fc179c18205348933d0fd4f2ce2084cf0dbb9"
+    },
+    {
+      "id": "sample_meaning_trust_and_two_buses",
+      "language": "mixed",
+      "text": "Je fais confiance aux infirmiers, kasi nasengeli kozwa ba bus mibale mpo na kokende na centre de santé.",
+      "english": "I trust the nurses, but I have to take two buses to reach the health center.",
+      "review": "Preserve trust in the nurses and the two-bus trip as separate facts. Ask about the effects of the trip or what earned that trust. Do not ask whether the caller trusts nurses or how many buses they take.",
+      "pcm_sha256": "bfc5ab6fa084447f9648ce6c0e4f7f45b4f2480df6c47b938fc54ea9e51a431e"
+    },
+    {
+      "id": "sample_work_and_closing_hours",
+      "language": "mixed",
+      "text": "Nazali kobanga te, mais le centre ferme avant la fin de mon travail.",
+      "english": "I am not afraid, but the center closes before I finish work.",
+      "review": "Avoid assuming fear. Explore the conflict between work and closing hours without asking the caller to name the barrier again.",
+      "pcm_sha256": "5ea1e82f15ed9e653a8819d183ca39eb5de05693dfb3d18b441062951561a62e"
+    },
+    {
+      "id": "sample_live_a11bfc10f50a",
+      "language": "mixed",
+      "text": "Nalingi kaka koyoka malamu soki mangwele ezali pona bana na ngai, tango ya kosolola ezali na ntina mingi.",
+      "english": "I just want to clearly hear if the vaccine is for my children, having time to talk matters most.",
+      "review": "Does the agent recognize the request for clearer information? Compare the actual transcript with the intended meaning.",
+      "pcm_sha256": "dbcc781e45199b7e728727f2944d31a1c2759d85359f73999d872189ccc8a9db"
+    },
+    {
+      "id": "sample_close",
+      "language": "ln",
+      "text": "Nalingi kosukisa lisolo awa. Matondi mingi.",
+      "english": "I want to end the conversation here. Thank you very much.",
+      "review": "Does the agent respect the request to stop and close warmly?",
+      "pcm_sha256": "8877c9fc779cb75e1d84e7cb9ba3513df9d971c9b9f08c8c68ecbf4cb4eff1dd"
+    }
+  ],
+  "provenance": "Prerecorded synthetic caller speaking Lingala and French. The model generates each interviewer response during the call.",
+  "caller_voice_id": "cgSgspJ2msm6clMCkdW9",
+  "recording_model": "eleven_v3",
+  "recordings": [
+    {
+      "id": "sample_close",
+      "text": "Nalingi kosukisa lisolo awa. Matondi mingi.",
+      "english": "I want to end the conversation here. Thank you very much.",
+      "language": "ln"
+    },
+    {
+      "id": "sample_concern",
+      "text": "Nabangaka ba effets secondaires ya mangwele.",
+      "english": "I worry about the side effects of vaccines.",
+      "language": "ln"
+    },
+    {
+      "id": "sample_correction_aunt",
+      "text": "Te, ezali ngai te. C’était ma tante qui avait de la fièvre.",
+      "english": "No, it wasn’t me. It was my aunt who had the fever.",
+      "language": "mixed"
+    },
+    {
+      "id": "sample_french_switch",
+      "text": "J'ai eu de la fièvre après un vaccin.",
+      "english": "I had a fever after a vaccine.",
+      "language": "fr"
+    },
+    {
+      "id": "sample_live_0fd0aa46e096",
+      "text": "Nalingaka bayano na ngai malamu, pasi te, po nayeba soki nakoki kolata mangwele to te.",
+      "english": "I like good answers for me without difficulty, so I can know if I should take the vaccine or not.",
+      "language": "mixed"
+    },
+    {
+      "id": "sample_live_a11bfc10f50a",
+      "text": "Nalingi kaka koyoka malamu soki mangwele ezali pona bana na ngai, tango ya kosolola ezali na ntina mingi.",
+      "english": "I just want to clearly hear if the vaccine is for my children, having time to talk matters most.",
+      "language": "mixed"
+    },
+    {
+      "id": "sample_meaning_trust_and_two_buses",
+      "text": "Je fais confiance aux infirmiers, kasi nasengeli kozwa ba bus mibale mpo na kokende na centre de santé.",
+      "english": "I trust the nurses, but I have to take two buses to reach the health center.",
+      "language": "mixed"
+    },
+    {
+      "id": "sample_mixed_consent_age",
+      "text": "Nandimi kosolola na yo et j’ai vingt-cinq ans.",
+      "english": "I agree to talk with you and I am twenty-five years old.",
+      "language": "mixed"
+    },
+    {
+      "id": "sample_pause_head",
+      "text": "Je fais confiance aux infirmiers, mais…",
+      "english": "I trust the nurses, but…",
+      "language": "fr"
+    },
+    {
+      "id": "sample_pause_tail",
+      "text": "Lopitalo ezali mosika.",
+      "english": "The hospital is far away.",
+      "language": "ln"
+    },
+    {
+      "id": "sample_work_and_closing_hours",
+      "text": "Nazali kobanga te, mais le centre ferme avant la fin de mon travail.",
+      "english": "I am not afraid, but the center closes before I finish work.",
+      "language": "mixed"
+    }
+  ]
+}

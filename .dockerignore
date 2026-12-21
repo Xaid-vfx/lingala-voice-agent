@@ -1,0 +1,13 @@
+**
+!Dockerfile
+!requirements.txt
+!app
+!app/*.py
+!harness.py
+!tests
+!tests/*.py
+!fixtures
+!fixtures/*.json
+!fixtures/audio
+!fixtures/audio/*.json
+!fixtures/audio/*.wav

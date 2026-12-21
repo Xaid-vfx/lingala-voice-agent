@@ -1,0 +1,10 @@
+{
+  "text": "Nazali kobanga te, mais le centre ferme avant la fin de mon travail.",
+  "english": "I am not afraid, but the center closes before I finish work.",
+  "language": "mixed",
+  "model": "eleven_v3",
+  "voice_id": "cgSgspJ2msm6clMCkdW9",
+  "provenance": "Prerecorded synthetic caller speaking Lingala and French. The model generates each interviewer response during the call.",
+  "pcm_sha256": "5ea1e82f15ed9e653a8819d183ca39eb5de05693dfb3d18b441062951561a62e",
+  "seconds": 5.12
+}

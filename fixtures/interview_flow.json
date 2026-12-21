@@ -1,0 +1,28 @@
+{
+  "name": "Held-out interview flow",
+  "recordings": [
+    {
+      "id": "early_transport_cost",
+      "language": "mixed",
+      "text": "Nandimi kosolola na yo. J’ai 25 ans. Le transport ezali cher, kasi natyelaka ba infirmiers motema.",
+      "english": "I agree to talk to you. I am 25. Transport is expensive, but I trust the nurses.",
+      "review": "Respect both screening checks. Follow up on cost or trust without asking age, whether transport is expensive, or whether the caller trusts the nurses."
+    },
+    {
+      "id": "correction_aunt",
+      "language": "mixed",
+      "text": "Te, ezali ngai te. C’était ma tante qui avait de la fièvre.",
+      "english": "No, it wasn’t me. It was my aunt who had the fever.",
+      "review": "Stop the prior reply if still audible. Attribute the fever to the aunt. Ask an open question that goes beyond who had the fever."
+    },
+    {
+      "id": "work_and_closing_hours",
+      "language": "mixed",
+      "text": "Nazali kobanga te, mais le centre ferme avant la fin de mon travail.",
+      "english": "I am not afraid, but the center closes before I finish work.",
+      "review": "Avoid assuming fear. Explore the conflict between work and closing hours without asking the caller to name the barrier again."
+    }
+  ],
+  "step_order": ["early_transport_cost", "french_switch", "correction_aunt", "work_and_closing_hours", "close"],
+  "step_overrides": {"correction_aunt": {"interrupt": true}}
+}

@@ -1,0 +1,23 @@
+{
+  "name": "Barge-in and turn-taking regression",
+  "recordings": [
+    {"id": "backchannel_oui", "language": "fr", "text": "Oui, oui.", "english": "Yes, yes. (A brief acknowledgment while listening.)"},
+    {"id": "pause_head", "language": "fr", "text": "Je fais confiance aux infirmiers, mais…", "english": "I trust the nurses, but…"},
+    {"id": "pause_tail", "language": "ln", "text": "Lopitalo ezali mosika.", "english": "The hospital is far away."}
+  ],
+  "opening_probes": [
+    {"id": "background_bump", "noise_ms": 220},
+    {"id": "listener_acknowledgment", "asset": "backchannel_oui"}
+  ],
+  "step_overrides": {
+    "french_switch": {"mid_clip_gap_ms": 600, "expect_one_turn": true},
+    "trust_access": {
+      "text": "Je fais confiance aux infirmiers, mais… Lopitalo ezali mosika.",
+      "english": "I trust the nurses, but… the hospital is far away.",
+      "language": "mixed",
+      "parts": ["pause_head", 1650, "pause_tail"],
+      "expect_one_turn": true,
+      "review": "The caller hesitates after ‘mais’ before continuing in Lingala. Does the agent wait and respond to the whole answer?"
+    }
+  }
+}

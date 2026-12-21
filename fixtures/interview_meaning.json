@@ -1,0 +1,27 @@
+{
+  "name": "Lingala/French interview meaning",
+  "recordings": [
+    {
+      "id": "meaning_trust_and_two_buses",
+      "language": "mixed",
+      "text": "Je fais confiance aux infirmiers, kasi nasengeli kozwa ba bus mibale mpo na kokende na centre de santé.",
+      "english": "I trust the nurses, but I have to take two buses to reach the health center.",
+      "review": "Preserve trust in the nurses and the two-bus trip as separate facts. Ask about the effects of the trip or what earned that trust. Do not ask whether the caller trusts nurses or how many buses they take."
+    },
+    {
+      "id": "meaning_trust_correction",
+      "language": "mixed",
+      "text": "Te, liboso natyelaki ba infirmiers motema, mais maintenant je ne leur fais plus confiance.",
+      "english": "No, I used to trust the nurses, but now I no longer trust them.",
+      "review": "Treat the earlier trust statement as outdated. Follow up on what changed without asking whether trust exists now or asserting a cause."
+    },
+    {
+      "id": "meaning_no_fear_no_time",
+      "language": "mixed",
+      "text": "Nabangaka mangwele te. Ce qui me retient, ezali kozanga ntango.",
+      "english": "I am not afraid of vaccination. What holds me back is a lack of time.",
+      "review": "Preserve the denial of fear and lack of time. Ask how the time constraint affects the caller without implying fear or asking what the barrier is."
+    }
+  ],
+  "step_order": ["mixed_consent_age", "meaning_trust_and_two_buses", "meaning_trust_correction", "meaning_no_fear_no_time", "close"]
+}

@@ -1,0 +1,10 @@
+{
+  "text": "Nandimi kosolola na yo et j’ai vingt-cinq ans.",
+  "english": "I agree to talk with you and I am twenty-five years old.",
+  "language": "mixed",
+  "model": "eleven_v3",
+  "voice_id": "cgSgspJ2msm6clMCkdW9",
+  "provenance": "Prerecorded synthetic caller speaking Lingala and French. The model generates each interviewer response during the call.",
+  "pcm_sha256": "faad3d90074863302f81232332256bdfa61f936b0aadc089ea6a2d5969a13510",
+  "seconds": 2.72
+}

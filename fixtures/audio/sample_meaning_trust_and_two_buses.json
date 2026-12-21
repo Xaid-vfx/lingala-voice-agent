@@ -1,0 +1,10 @@
+{
+  "text": "Je fais confiance aux infirmiers, kasi nasengeli kozwa ba bus mibale mpo na kokende na centre de santé.",
+  "english": "I trust the nurses, but I have to take two buses to reach the health center.",
+  "language": "mixed",
+  "model": "eleven_v3",
+  "voice_id": "cgSgspJ2msm6clMCkdW9",
+  "provenance": "Prerecorded synthetic caller speaking Lingala and French. The model generates each interviewer response during the call.",
+  "pcm_sha256": "bfc5ab6fa084447f9648ce6c0e4f7f45b4f2480df6c47b938fc54ea9e51a431e",
+  "seconds": 7.44
+}

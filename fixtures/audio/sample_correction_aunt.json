@@ -1,0 +1,10 @@
+{
+  "text": "Te, ezali ngai te. C’était ma tante qui avait de la fièvre.",
+  "english": "No, it wasn’t me. It was my aunt who had the fever.",
+  "language": "mixed",
+  "model": "eleven_v3",
+  "voice_id": "cgSgspJ2msm6clMCkdW9",
+  "provenance": "Prerecorded synthetic caller speaking Lingala and French. The model generates each interviewer response during the call.",
+  "pcm_sha256": "e80000766524c43ae30d6671d2d607924b25a8d7208b0778564867549f94e478",
+  "seconds": 3.84
+}

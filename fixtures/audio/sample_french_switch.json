@@ -1,0 +1,10 @@
+{
+  "text": "J'ai eu de la fièvre après un vaccin.",
+  "english": "I had a fever after a vaccine.",
+  "language": "fr",
+  "model": "eleven_v3",
+  "voice_id": "cgSgspJ2msm6clMCkdW9",
+  "provenance": "Prerecorded synthetic caller speaking Lingala and French. The model generates each interviewer response during the call.",
+  "pcm_sha256": "d9c73eebf4639267f6fef78a8e73aed6c33f5f7c04543c5cfa0982de39d8268c",
+  "seconds": 2.08
+}
